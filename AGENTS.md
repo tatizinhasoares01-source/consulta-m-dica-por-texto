@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## App architecture
+- Use the TanStack Start index route for this single-page site and semantic styling tokens in src/styles.css to keep the landing page consistent.
+- Keep access prices and checkout selection in src/lib/offers.ts so main and exit offers stay aligned and testable.
