@@ -7,7 +7,7 @@
  --color-background: var(--background); --color-foreground: var(--foreground); --color-card: var(--card); --color-card-foreground: var(--foreground); --color-popover: var(--card); --color-popover-foreground: var(--foreground); --color-primary: var(--primary); --color-primary-foreground: var(--primary-foreground); --color-secondary: var(--secondary); --color-secondary-foreground: var(--foreground); --color-muted: var(--secondary); --color-muted-foreground: var(--muted-foreground); --color-accent: var(--secondary); --color-accent-foreground: var(--foreground); --color-border: var(--border); --color-input: var(--border); --color-ring: var(--primary); --color-destructive: var(--destructive); --radius-lg: 16px; --radius-md: 12px; --radius-sm: 8px;
 }
 :root {
- --background: oklch(.985 .008 88); --foreground: oklch(.28 .035 170); --primary: oklch(.44 .084 164); --primary-foreground: oklch(.99 .005 90); --secondary: oklch(.956 .016 145); --card: oklch(1 0 0); --muted-foreground: oklch(.49 .022 165); --border: oklch(.90 .016 145); --destructive: oklch(.55 .15 30); --soft-green: oklch(.92 .035 150); --offer-background: oklch(.29 .048 166); --offer-muted: oklch(.83 .02 152); --warm: oklch(.96 .014 80); --shadow: oklch(.25 .035 166 / .1);
+ --background: oklch(.985 .009 85); --foreground: oklch(.28 .045 255); --primary: oklch(.38 .085 255); --primary-foreground: oklch(.99 .005 85); --secondary: oklch(.95 .018 250); --card: oklch(1 0 0); --muted-foreground: oklch(.47 .028 255); --border: oklch(.89 .021 85); --destructive: oklch(.55 .15 30); --soft-green: oklch(.79 .095 85); --offer-background: oklch(.27 .065 255); --offer-muted: oklch(.87 .03 85); --warm: oklch(.965 .024 85); --shadow: oklch(.25 .045 255 / .12); --festive-gold: oklch(.79 .095 85);
 }
 * { box-sizing: border-box; border-color: var(--border); }
 html { scroll-behavior: smooth; scroll-padding-top: 30px; }
@@ -18,7 +18,8 @@ a { color: inherit; text-decoration: none; }
 button:focus-visible, a:focus-visible { outline: 3px solid var(--primary); outline-offset: 5px; }
 h1,h2,h3,p { margin: 0; }
 .container { width: calc(100% - 96px); max-width: 1160px; margin-inline: auto; }
-.announcement { height: 33px; background: var(--primary); color: var(--primary-foreground); font-size: 11px; letter-spacing: .2px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.announcement { height: 33px; background: var(--primary); color: var(--primary-foreground); font-size: 11px; letter-spacing: .2px; display: flex; align-items: center; justify-content: center; gap: 8px; border-bottom: 2px solid var(--festive-gold); }
+.announcement svg { color: var(--festive-gold); }
 .site-header { border-bottom: 1px solid var(--border); }
 .header-inner { height: 89px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .brand { display: inline-flex; align-items: center; gap: 9px; font-size: 27px; font-weight: 750; letter-spacing: -1.1px; white-space: nowrap; }
@@ -26,8 +27,11 @@ h1,h2,h3,p { margin: 0; }
 .brand-dot { color: var(--primary); }
 .brand-mark { position: relative; width: 35px; height: 35px; background: var(--primary); color: var(--primary-foreground); border-radius: 11px; display: grid; place-items: center; }
 .brand-mark span { position: absolute; font-size: 16px; top: 5px; left: 13px; font-weight: 400; }
-.header-inner nav { display: flex; gap: 29px; font-size: 13px; color: var(--muted-foreground); }
-.header-inner nav a:hover, .text-link:hover { color: var(--primary); }
+.section-menu-trigger { display: grid; place-items: center; width: 46px; height: 46px; color: var(--primary); background: var(--card); border: 1px solid var(--border); border-radius: 10px; }
+.section-menu-trigger:hover, .section-menu-trigger[data-state=open] { background: var(--warm); border-color: var(--festive-gold); }
+.section-menu { width: 235px; padding: 8px; border-radius: 12px; }
+.section-menu a { min-height: 46px; justify-content: space-between; font-size: 13px; cursor: pointer; }
+.text-link:hover { color: var(--primary); }
 .cta { display: inline-flex; gap: 20px; align-items: center; justify-content: center; min-height: 54px; background: var(--primary); color: var(--primary-foreground); border: 1px solid transparent; padding: 15px 23px; border-radius: 8px; font-size: 14px; font-weight: 600; transition: transform .2s, box-shadow .2s, background .2s; }
 .cta:hover { transform: translateY(-2px); box-shadow: 0 6px 18px var(--shadow); background: color-mix(in oklch, var(--primary), var(--foreground) 13%); }
 .header-cta { min-height: 41px; padding: 10px 17px; font-size: 12px; margin-left: auto; }
@@ -104,7 +108,7 @@ h3 { font-size: 15px; font-weight: 600; letter-spacing: -.25px; }
 .review-label { font-size: 8px; color: var(--muted-foreground); margin-left: auto; }
 .reviews-disclaimer { margin: 20px 24px 0; text-align: center; font-size: 9px; color: var(--muted-foreground); line-height: 1.6; }
 @keyframes slide-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
-.offer-section { background: var(--offer-background); color: var(--primary-foreground); padding: 51px 55px; display: grid; grid-template-columns: 1.15fr 1fr; gap: 70px; border-radius: 17px; align-items: center; }
+.offer-section { background: var(--offer-background); color: var(--primary-foreground); padding: 51px 55px; display: grid; grid-template-columns: 1.15fr 1fr; gap: 70px; border-radius: 17px; align-items: center; border-top: 3px solid var(--festive-gold); }
 .offer-copy .eyebrow { color: var(--offer-muted); }
 .offer-copy h2 { font-size: 35px; }
 .offer-copy > p { font-size: 13px; line-height: 1.85; color: var(--offer-muted); margin-top: 18px; max-width: 390px; }
@@ -144,7 +148,7 @@ h3 { font-size: 15px; font-weight: 600; letter-spacing: -.25px; }
 .faq-illustration { color: var(--primary); margin-top: 31px; }
 .faq-list button { font-size: 12px; padding-block: 20px; font-weight: 500; }
 .faq-list [role=region] { font-size: 12px; color: var(--muted-foreground); line-height: 1.8; }
-.final-section { text-align: center; background: var(--secondary); padding: 70px 0; border-block: 1px solid var(--border); }
+.final-section { text-align: center; background: var(--warm); padding: 70px 0; border-block: 1px solid var(--border); }
 .final-section h2 { font-size: 36px; }
 .final-section h2 span { color: var(--primary); }
 .final-section .container > p:not(.price-note) { font-size: 13px; line-height: 1.8; margin: 20px 0 25px; color: var(--muted-foreground); }
