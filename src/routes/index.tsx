@@ -55,9 +55,10 @@ function Index() {
     setPaused(media.matches);
     const change = () => setPaused(media.matches);
     media.addEventListener('change', change);
-    const leave = (event: MouseEvent) => { if (event.clientY <= 0 && !event.relatedTarget && !exitShown.current) { exitShown.current = true; setExitOpen(true); } };
-    document.addEventListener('mouseout', leave);
-    return () => { document.removeEventListener('mouseout', leave); media.removeEventListener('change', change); };
+    const onBack = () => { if (exitShown.current) return; exitShown.current = true; window.history.pushState({ exitGuard: true }, '', window.location.href); setExitOpen(true); };
+    window.history.pushState({ exitGuard: true }, '', window.location.href);
+    window.addEventListener('popstate', onBack);
+    return () => { window.removeEventListener('popstate', onBack); media.removeEventListener('change', change); };
   }, []);
   function buy(discount = false) { setExitOpen(false); window.location.assign(getCheckoutUrl(discount)); }
   function goToSection(id: string) { setMenuOpen(false); window.setTimeout(() => { document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 150); }
