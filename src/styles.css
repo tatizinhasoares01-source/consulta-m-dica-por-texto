@@ -169,6 +169,15 @@ footer { padding-top: 33px; padding-bottom: 25px; }
 .exit-price strong { color: var(--primary); font-size: 48px; letter-spacing: -2px; }
 .decline { border: 0; background: transparent; color: var(--muted-foreground); font-size: 12px; padding: 7px; }
 .offer-dialog .price-note { font-size: 10px; margin-top: 0; }
+.pain-section { padding-block: 72px 16px; }
+.pain-card { background: var(--card); border: 1px solid var(--border); border-top: 3px solid var(--festive-gold); border-radius: 17px; padding: 44px; text-align: center; box-shadow: 0 15px 40px var(--shadow); }
+.pain-card h2 { font-size: 33px; line-height: 1.23; margin-bottom: 28px; }
+.pain-list { list-style: none; margin: 0 auto 32px; padding: 0; display: grid; gap: 14px; max-width: 520px; text-align: left; }
+.pain-list li { display: flex; gap: 12px; align-items: center; font-size: 14px; line-height: 1.6; color: var(--muted-foreground); }
+.pain-list svg { color: var(--primary); flex-shrink: 0; }
+.pain-card .cta { min-width: 280px; }
+.mobile-sticky-cta { display: none; }
+@media (max-width: 700px) { .pain-card { padding: 28px 20px; } .pain-card h2 { font-size: 26px; } .pain-card .cta { width: 100%; min-width: 0; } body { padding-bottom: 84px; } .mobile-sticky-cta { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: var(--card); border-top: 1px solid var(--border); box-shadow: 0 -8px 24px var(--shadow); padding: 12px 20px; } .mobile-sticky-cta .cta { width: 100%; min-height: 48px; } }
 @media (min-width: 1450px) { .hero { gap: 85px; } }
 @media (max-width: 1000px) { .container { width: calc(100% - 56px); } .hero { gap: 35px; } h1 { font-size: 36px; } .hero-actions { align-items: start; flex-direction: column; gap: 17px; } .hero-photo { height: 540px; } .chat-card { width: 285px; left: -10px; } .photo-tag { right: -8px; padding: 12px; } .offer-section { padding: 38px; gap: 35px; } .receives { gap: 45px; } .faq-section { gap: 35px; } }
 @media (max-width: 700px) {
